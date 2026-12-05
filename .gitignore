@@ -1,0 +1,16 @@
+# Secrets & local config
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Logs & OS
+backend/ergoguard_demo_log.csv
+.DS_Store
+Thumbs.db
