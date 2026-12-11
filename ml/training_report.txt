@@ -1,0 +1,41 @@
+ErgoGuard AI - Hasil Training
+Data mentah: 400 baris | data bersih: 288 baris | sesi: 18
+Sesi dibuang (pelanggaran protokol): pak-soni_ideal_s4 -> label Ideal tetapi pitch median -17.8 deg (rentang Ideal -5..+8 deg); kemungkinan belum kalibrasi / salah label; vincent_sedentary_s5 -> label Sedentary (diam tegak) tetapi pitch -16.5 deg berfluktuasi (sd 12.7), roll -23.8 deg, gyro_var median 2.4 -> subjek bergerak & membungkuk
+Distribusi label dataset (bersih):
+label
+Ideal                 64
+Membungkuk_Ringan     80
+Membungkuk_Ekstrem    80
+Sedentary             64
+Model ML = 3 postur (Sedentary dipetakan ke Ideal); Sedentary ditentukan dari durasi diam (ml/sedentary.py).
+Split per sesi: train=224 test=64 (sesi bocor: 0)
+
+Perbandingan model:
+  RandomForest  accuracy=0.9688  F1-macro=0.9696  Ideal<->Ekstrem=0
+  SVM           accuracy=0.9531  F1-macro=0.9499  Ideal<->Ekstrem=0
+
+Model terpilih: RandomForest
+
+                    precision    recall  f1-score   support
+
+             Ideal     1.0000    0.9375    0.9677        32
+ Membungkuk_Ringan     0.8889    1.0000    0.9412        16
+Membungkuk_Ekstrem     1.0000    1.0000    1.0000        16
+
+          accuracy                         0.9688        64
+         macro avg     0.9630    0.9792    0.9696        64
+      weighted avg     0.9722    0.9688    0.9692        64
+
+Confusion matrix (baris=aktual, kolom=prediksi, urutan: Ideal, Membungkuk_Ringan, Membungkuk_Ekstrem):
+[[30  2  0]
+ [ 0 16  0]
+ [ 0  0 16]]
+
+Leave-One-Person-Out (5 orang): accuracy=0.9271 | per orang: {'danendra': 1.0, 'fandy': 0.969, 'pak-soni': 0.917, 'ripki': 0.875, 'vincent': 0.854}
+[[120   8   0]
+ [  2  71   7]
+ [  0   4  76]]
+
+Model final (.joblib) dilatih ulang dengan seluruh data bersih.
+
+TC-08: LULUS (split per sesi: accuracy 96.88%, target >= 90% dan 0 salah Ideal<->Ekstrem)

@@ -35,10 +35,10 @@ class TestBackendQA(unittest.TestCase):
                         "device_id": "ergoguard-01",
                         "seq": 128,
                         "ts": 0,  # Simulate ESP32 without NTP -> bridge fills epoch NTP
-                        "pitch": 22.1,
-                        "roll": 3.4,
-                        "accel_mag": 0.99,
-                        "gyro_var": 0.08,
+                        "pitch": -22.1,
+                        "roll": -5.5,
+                        "accel_mag": 1.016,
+                        "gyro_var": 0.8,
                     }
                 ).encode("utf-8")
 
