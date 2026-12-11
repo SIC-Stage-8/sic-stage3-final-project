@@ -78,8 +78,7 @@ ergoguard-ai/
 │   ├── ml_inference.py            # Wrapper predict(pitch, roll, accel_mag, gyro_var) -> 4 kelas
 │   ├── ergoguard_model.joblib     # Model Random Forest final (Accuracy 96.88%)
 │   ├── training_report.txt        # Laporan lengkap metrik evaluasi dan confusion matrix
-│   ├── confusion_matrix.png       # Visualisasi confusion matrix data uji
-│   └── ErgoGuard_AI_Colab.ipynb   # Notebook pelatihan dan evaluasi di Google Colab
+│   └── confusion_matrix.png       # Visualisasi confusion matrix data uji
 ├── backend/
 │   ├── bridge.py                  # Subscribe sensor -> predict ML -> publish prediction -> thread Gemini
 │   ├── gemini_coach.py            # Pemanggil Gemini API (cooldown 20s, skip Ideal, fallback 3 model, timeout 10s)
@@ -89,7 +88,7 @@ ergoguard-ai/
 │   └── test_qa_backend.py         # Unit test QA otomatis (TC-09, TC-10, TC-11)
 ├── dashboard/
 │   ├── app.py                     # Aplikasi web Streamlit (Live MQTT, CSV Replay, grafik, AI Coach)
-│   └── Dashboard_ErgoGuard.ipynb  # Notebook dashboard Streamlit (Google Colab / Jupyter)
+│   └── ErgoGuard_AI_Colab.ipynb   # Notebook Google Colab standalone (Dashboard + Bridge)
 ├── .env.example                   # Contoh variabel environment (tanpa kredensial asli)
 ├── .gitignore                     # Mengabaikan .env, log lokal, dan __pycache__
 └── requirements.txt               # Daftar library Python
