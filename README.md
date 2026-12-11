@@ -70,31 +70,25 @@ ergoguard-ai/
 │   └── ergoguard_esp32.ino        # Firmware ESP32 (MPU6050/6500, OLED, LED RGB, Buzzer GPIO 14, Decision Tree, MQTT)
 ├── data/
 │   ├── ergoguard_dataset_raw.csv  # Dataset mentah sensor nyata (400 baris, 5 subjek, 20 sesi)
-│   ├── ergoguard_dataset.csv      # Dataset bersih siap latih (288 baris, 5 kolom)
-│   └── ErgoGuard_Dataset.xlsx     # Rekap dataset Excel
+│   └── ergoguard_dataset.csv      # Dataset bersih siap latih (288 baris, 5 kolom)
 ├── ml/
 │   ├── clean_and_train.py         # Cleansing, StratifiedGroupKFold, LOPO, training RF vs SVM
 │   ├── sedentary.py               # Tracker durasi diam (>= 60 detik) untuk kelas Sedentary
 │   ├── excluded.py                # Daftar sesi pelanggaran protokol yang dibuang saat cleansing
 │   ├── ml_inference.py            # Wrapper predict(pitch, roll, accel_mag, gyro_var) -> 4 kelas
-│   ├── rekam_data.py              # Utility perekaman dataset dari ESP32 via MQTT
 │   ├── ergoguard_model.joblib     # Model Random Forest final (Accuracy 96.88%)
 │   ├── training_report.txt        # Laporan lengkap metrik evaluasi dan confusion matrix
 │   ├── confusion_matrix.png       # Visualisasi confusion matrix data uji
 │   └── ErgoGuard_AI_Colab.ipynb   # Notebook pelatihan dan evaluasi di Google Colab
 ├── backend/
-│   ├── bridge.py                  # Subscribe sensor -> predict ML -> publish prediction -> log CSV -> thread Gemini
+│   ├── bridge.py                  # Subscribe sensor -> predict ML -> publish prediction -> thread Gemini
 │   ├── gemini_coach.py            # Pemanggil Gemini API (cooldown 20s, skip Ideal, fallback 3 model, timeout 10s)
-│   ├── chat_coach_helper.py       # Helper tanya-jawab chat Streamlit (TC-05)
+│   ├── config.py                  # Konfigurasi MQTT bersama untuk dashboard
 │   ├── mqtt_config.py             # Pembaca .env dan koneksi paho-mqtt (TLS 8883 / Non-TLS 1883)
 │   ├── dummy_publisher.py         # Simulasi ESP32 untuk tes tanpa perangkat fisik
-│   ├── live_smoke_test.py         # Tes koneksi live broker MQTT + bridge + Gemini
 │   └── test_qa_backend.py         # Unit test QA otomatis (TC-09, TC-10, TC-11)
 ├── dashboard/
-│   ├── app.py                     # Aplikasi web Streamlit (Live MQTT, CSV Replay, grafik, AI Coach)
-│   └── Dashboard_ErgoGuard.ipynb  # Notebook pengembangan dashboard
-├── docs/
-│   └── diagrams/                  # Diagram wiring, alur sistem, arsitektur IoT-AI, LLM, foto alat, screenshot dashboard
+│   └── app.py                     # Aplikasi web Streamlit (Live MQTT, CSV Replay, grafik, AI Coach)
 ├── .env.example                   # Contoh variabel environment (tanpa kredensial asli)
 ├── .gitignore                     # Mengabaikan .env, log lokal, dan __pycache__
 └── requirements.txt               # Daftar library Python

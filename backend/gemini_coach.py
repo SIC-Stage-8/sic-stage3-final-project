@@ -45,11 +45,48 @@ LOCAL_IDEAL_ADVICE = {
 class GeminiCoach:
     """Rate-limited Gemini advice generator with fallback and local Ideal response."""
 
-    def __init__(self, api_key: str | None = None, cooldown_sec: float = 20.0) -> None:
+    def __init__(
+        self,
+        api_key: str | None = None,
+        cooldown_sec: float = 20.0,
+        cooldown_s: float | None = None,
+    ) -> None:
         self.api_key = (api_key or os.getenv("GEMINI_API_KEY") or "").strip()
-        self.cooldown_sec = max(15.0, float(cooldown_sec))
+        if cooldown_s is not None:
+            self.cooldown_sec = max(0.0, float(cooldown_s))
+        else:
+            self.cooldown_sec = max(15.0, float(cooldown_sec))
         self._last_label: str | None = None
         self._last_api_call_ts: float = 0.0
+
+    def advise(
+        self,
+        device_id: str,
+        label: str,
+        confidence: float,
+        features: dict[str, Any],
+    ) -> dict[str, Any]:
+        """Dashboard compatibility wrapper returning `{'advice': str, 'source': str}`."""
+        res = self.generate_advice(
+            label=label,
+            confidence=confidence,
+            pitch=float(features.get("pitch", 0.0)),
+            roll=float(features.get("roll", 0.0)),
+            accel_mag=float(features.get("accel_mag", 1.0)),
+            gyro_var=float(features.get("gyro_var", 0.0)),
+        )
+        if res.get("status") == "ok":
+            recs = " ".join(f"- {r}" for r in res.get("recommendations", []))
+            advice_text = f"{res.get('explanation', '')} {recs}".strip()
+        else:
+            advice_text = "Saran Gemini sedang tidak tersedia. Fokus perbaiki postur duduk sesuai indikator perangkat."
+        return {
+            "device_id": device_id,
+            "label": label,
+            "source": res.get("source", "lokal"),
+            "status": res.get("status", "ok"),
+            "advice": advice_text,
+        }
 
     def should_generate(self, label: str, now: float | None = None) -> bool:
         """Return True if label changed and (for non-Ideal) cooldown has passed."""
