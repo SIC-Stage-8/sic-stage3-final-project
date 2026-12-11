@@ -88,7 +88,8 @@ ergoguard-ai/
 │   ├── dummy_publisher.py         # Simulasi ESP32 untuk tes tanpa perangkat fisik
 │   └── test_qa_backend.py         # Unit test QA otomatis (TC-09, TC-10, TC-11)
 ├── dashboard/
-│   └── app.py                     # Aplikasi web Streamlit (Live MQTT, CSV Replay, grafik, AI Coach)
+│   ├── app.py                     # Aplikasi web Streamlit (Live MQTT, CSV Replay, grafik, AI Coach)
+│   └── Dashboard_ErgoGuard.ipynb  # Notebook dashboard Streamlit (Google Colab / Jupyter)
 ├── .env.example                   # Contoh variabel environment (tanpa kredensial asli)
 ├── .gitignore                     # Mengabaikan .env, log lokal, dan __pycache__
 └── requirements.txt               # Daftar library Python
